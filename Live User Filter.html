@@ -1,0 +1,98 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live User Filter</title>
+    <link rel="stylesheet" href="Live User Filter.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h4 class="title">Search by name and/or location</h4>
+        <input type="text" id="filter" placeholder="Search" />
+      </header>
+
+      <ul id="result" class="user-list">
+        <li>
+          <h3>Loading...</h3>
+        </li>
+      </ul>
+    </div>
+
+    <div class="toggler-container">
+      <input type="checkbox" id="switch" />
+      <label for="switch"></label>
+    </div>
+
+    <script src="Live User Filter.js"></script>
+<script>
+   let input = document.querySelector("#filter");
+let ul = document.querySelector("#result");
+let arr = [];
+
+function addElement(i) {
+    let info = document.createElement("li");
+    info.className = "user-info";
+
+    let p = document.createElement("p");
+    let h4 = document.createElement("h4");
+    let img = document.createElement("img");
+
+    info.appendChild(img);
+    info.appendChild(h4);
+    info.appendChild(p);
+    ul.appendChild(info);
+
+    fetch("https://dummyjson.com/users")
+        .then(res => res.json())
+        .then(data => {
+            let user = data.users[i];
+            img.src = user.image;
+            h4.textContent = user.firstName;
+            p.textContent = user.lastName;
+        });
+
+    arr.push(info); // أضف العنصر الجديد للمصفوفة
+}
+
+for (let i = 0; i < 10; i++) {
+    addElement(i);
+}
+
+input.addEventListener("keyup", () => search(input.value));
+
+function search(query) {
+    arr.forEach(user => {
+        let name = user.querySelector("h4").textContent;
+        let location = user.querySelector("p").textContent;
+        if (
+            name.toLowerCase().includes(query.toLowerCase()) ||
+            location.toLowerCase().includes(query.toLowerCase())
+        ) {
+            user.classList.remove("hide");
+        } else {
+            user.classList.add("hide");
+        }
+    });
+}
+
+let switchInput = document.querySelector("#switch");
+switchInput.addEventListener("change", () => {
+    document.body.classList.toggle("dark");
+    document.querySelector(".header").style.backgroundColor = document.body.classList.contains("dark") ? "crimson" : "black";
+    localStorage.setItem("dark", document.body.classList.contains("dark"));
+});
+
+if (localStorage.getItem("dark") === "true") {
+    document.body.classList.add("dark");
+    switchInput.checked = true;
+    document.querySelector(".header").style.backgroundColor = "crimson";
+} else {
+    document.body.classList.remove("dark");
+    switchInput.checked = false;
+    document.querySelector(".header").style.backgroundColor = "black";
+}
+</script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+
+* {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .outer-headings {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  h1 {
+    font-size: 45px;
+  }
+  
+  .inner-headings {
+    border: 0px solid #ddd;
+    height: 50px;
+    line-height: 50px;
+    font-size: 45px;
+    text-transform: uppercase;
+    overflow: hidden;
+  }
+  
+  .inner-headings span {
+    position: relative;
+    color: crimson;
+    animation: animation cubic-bezier(0.55, 0.085, 0.68, 0.53) 5s infinite;
+  }
+  
+  @keyframes animation {
+    0%{bottom: 0;}    25%{bottom: 50px;}    50%{bottom: 100px;}  75%{bottom: 100px;}  100%{bottom: 0;}
+  }

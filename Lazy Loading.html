@@ -1,0 +1,40 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lazy Loading</title>
+    <link rel="stylesheet" href="Lazy Loading.css" />
+  </head>
+  <body>
+    <section class="background"></section>
+    <div class="loading-text">0%</div>
+
+    <script src="Lazy Loading.js"></script>
+    <script>
+        let loadText = document.querySelector(".loading-text");
+        let bg = document.querySelector(".background");
+
+        let load = 0;
+        function loadFunc() {
+            let int = setInterval(() => {
+                load++;
+                loadText.textContent = load + "%";
+                bg.style.filter = `blur(${20 - (load * 0.2)}px)`;
+                if (load == 100) {
+                    clearInterval(int);
+                }
+            }, 30);
+        }
+        window.addEventListener("load", loadFunc);
+        document.addEventListener("DOMContentLoaded", () => {
+            loadText.textContent = "Ready!";
+            setTimeout(() => {
+                loadText.style.display = "none";
+                bg.style.filter = "blur(0px)";
+            }, 5000);
+        });
+        
+    </script>
+  </body>
+</html>

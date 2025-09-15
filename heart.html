@@ -1,0 +1,39 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart</title>
+    <link rel="stylesheet" href="heart.css" />
+  </head>
+  <body>
+    <div class="heart-container">
+    <div class="gray-heart"></div>
+    <div class="red-heart"></div>
+    </div>
+
+    <script src="heart.js"></script>
+    <script>
+        const grayHeart = document.querySelector(".gray-heart");
+        const redHeart = document.querySelector(".red-heart");
+let container = document.querySelector(".heart-container");
+        grayHeart.addEventListener("mouseover", () => {
+            grayHeart.style.display = "none";
+            redHeart.style.display = "block";
+            redHeart.style.visibility = "visible";
+            redHeart.classList.add("animation");
+container.style.backgroundColor = "red";    
+        });
+
+        grayHeart.addEventListener("mouseout", () => {
+            setTimeout(() => {
+                grayHeart.style.display = "block";
+                redHeart.style.display = "none";
+                redHeart.style.visibility = "hidden";
+                redHeart.classList.remove("animation");
+container.style.backgroundColor = "black";              
+            }, 1000);
+        });
+    </script>
+  </body>
+</html>

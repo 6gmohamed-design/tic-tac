@@ -1,0 +1,208 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+.cruds {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+}
+
+.head {
+    padding: 10px 0;
+    text-transform: uppercase;
+    font-weight: bolder;
+    line-height: 2;
+    color: white;
+}
+
+.price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    text-align: center;
+    width: 100%;
+}
+
+.price input {
+    padding: 5px 20px;
+    margin: 0 10px;
+    width: 20%;
+    border-radius: 5px;
+    width: 100%;
+}
+
+input {
+    text-transform: capitalize;
+    transform: 0.5s;
+    background-color: #222;
+    outline: none;
+    border: none;
+    color: white;
+    width: 100%;
+    cursor: pointer;
+}
+
+.input {
+    width: 100%;
+}
+
+#title {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+input:hover,
+button:hover {
+    scale: 1.1;
+}
+
+#create,
+#count,
+#search,
+#category,
+.searchby button,
+#delete button,
+#mohamed {
+    background-color: blueviolet;
+    display: block;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: none;
+}
+
+#count,
+#category,
+#search {
+    background-color: #222;
+    width: 100%;
+}
+
+.search {
+    width: 100%;
+}
+
+.searchby {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+margin: 0;
+padding: 0;
+gap: 20px;
+}
+
+.searchby button {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    margin: 0 10px;
+    text-align: center;
+    width: 100%;
+    
+}
+
+small {
+    background-color: red;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 890;
+}
+
+small::before {
+    content: "Toltal:";
+}
+
+table {
+    color: white;
+    text-transform: uppercase;
+    font-weight: 700;
+    width: 100%;
+    
+}
+
+table button {
+    background-color: rebeccapurple;
+    border: none;
+    border-radius: 5px;
+    padding: 8px;
+    color: white;
+    padding: 8px 10px;
+}
+
+tr,
+td,
+th {
+    padding: 7px;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+tbody {
+    width: 100%;
+}
+
+#create:hover,
+#create:hover,
+#mohamed:hover,
+#deleteall:hover,
+button:hover {
+    background-color: rgb(92, 10, 158);
+}
+
+#total:disabled{
+    cursor: not-allowed;
+}
+#delete button{
+    background-color: red;
+    display: none;
+}
+@media screen and (max-width: 800px) {
+    .cruds{
+        width: 90%;
+    }
+    table{
+    font-size: 10px;
+    }
+    th,
+    td {
+    
+        text-align: center;
+        width: 100%;
+        margin: auto;
+    }
+    table button{
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+}
+@media screen and (max-width: 500px) {
+    .cruds{
+        width: 95%;
+    }
+    table{
+        font-size: 20px;
+    }
+    table button{
+        padding: 10px 20px;
+    }
+}

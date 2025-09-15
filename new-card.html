@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+    <link rel="stylesheet" href="new-card.css" />
+</head>
+
+<body>
+    <div class="cruds">
+        <!-- Header -->
+        <div class="head">
+            <h2>CRUD</h2>
+            <p>Product Management System</p>
+        </div>
+
+        <!-- Input Fields -->
+        <div class="input">
+            <input id="title" type="text" placeholder="Product Title" />
+
+            <div class="price">
+                <input oninput="results()" type="number" placeholder="Price" id="price" />
+                <input oninput="results()" type="number" placeholder="Taxes" id="taxes" />
+                <input oninput="results()" type="number" placeholder="Ads" id="ads" />
+                <input oninput="results()" type="number" placeholder="Discount" id="discount" />
+                <small id="total"></small>
+            </div>
+
+            <input type="number" placeholder="Count" id="count" />
+            <input type="text" placeholder="Category" id="category" />
+            <button id="create" >Create</button>
+
+            <!-- Search -->
+            <div class="search">
+                <input onkeyup="searchdata(this.value)" type="text" placeholder="Search" id="search" />
+                <div id="delete"><button>Delete All</button></div>
+                <div class="searchby">
+                    <button  id="bytitle">Search by Title</button>
+                    <button id="bycategory">Search by Category</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Table -->
+        <div class="output">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Price</th>
+                        <th>Taxes</th>
+                        <th>Ads</th>
+                        <th>Discount</th>
+                        <th>Total</th>
+                        <th>Category</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                    <!-- Product rows will be injected via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="new-card.js"></script>
+    <script>
+       
+    </script>
+</body>
+
+</html>

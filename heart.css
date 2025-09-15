@@ -1,0 +1,121 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  :root {
+    --main-color: #dc143c;
+  }
+  
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: rgb(7, 7, 20);
+  }
+  
+  /* gray-heart */
+  .gray-heart {
+    background: #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    position: relative;
+    transform: rotate(-135deg);
+  }
+  
+  .gray-heart::before,
+  .gray-heart::after {
+    content: "";
+    background: #ccc;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    position: absolute;
+
+  }
+  
+  .gray-heart::before {
+    top:50px; left: 0;
+  }
+  
+  .gray-heart::after {
+    left: 50px; top: 0;
+  }
+  
+  /* red-heart */
+  .red-heart {
+    background: var(--main-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    width: 100px;
+    transform: rotate(-45deg);
+    position: absolute;
+    visibility: hidden ;
+  }
+  
+  .red-heart::before,
+  .red-heart::after {
+    content: "";
+    background: var(--main-color);
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    position: absolute;
+  }
+  
+  .red-heart::before {
+    top: -50px;
+    left: 0;
+  }
+  
+  .red-heart::after {
+    left: 50px;
+    top: 0;
+  }
+  
+  .red-heart.animation {
+    animation: pop 0.9s linear infinite ;
+    visibility: visible;
+    animation-fill-mode: forwards;
+
+  }
+  
+  .heart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    animation: pop2 0.9s linear infinite ;
+    width: 100%;
+    
+  }
+  
+  @keyframes pop {
+    100% {
+      transform: scale(5.7) rotate(270deg);
+      transform-origin: center;
+      transform-box: fill-box;
+      transform-style: preserve-3d;
+      transform: rotateX(180deg);
+      
+      opacity: 0;
+      
+      
+    }
+  }
+  
+  @keyframes pop2 {
+    100% {
+     background-color: black;
+      opacity: 0;
+      
+      
+    }
+  }
